@@ -1,120 +1,149 @@
 # 42gen (42 Project Starter Generator)
 
-`42gen` is a C command-line generator for 42 school projects. It creates a project skeleton with standard 42 layout and compiles via a one-command build.
+42gen is a C command-line generator for 42 school projects. It creates a clean project skeleton with a standard 42 layout and a ready-to-use Makefile.
 
-## ✅ What it generates
+## Contents
 
-Given a project name `myproject`, it creates:
+- [Quick Start](#quick-start)
+- [What It Generates](#what-it-generates)
+- [Templates](#templates)
+- [Build and Usage](#build-and-usage)
+- [Safety Checks](#safety-checks)
+- [Repository Structure](#repository-structure)
+- [Makefile Targets](#makefile-targets)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
-- `myproject/`
-  - `src/`
-    - `main.c`
-    - `utils.c` (with common utility functions)
-  - `include/`
-    - `myproject.h`
-  - `Makefile`
-  - `README.md` (comprehensive documentation)
-  - `author` (42 login file)
-  - `.gitignore` (standard C/gitignore patterns)
+## Quick Start
 
-**Special project templates:**
-- **minishell**: Creates `parser.c`, `executor.c`, `builtins.c`
-- **push_swap**: Creates `sort.c`, `stack_ops.c`
-- **cub3d**: Creates `render.c`, `map.c`
-- **ft_printf**: Creates `ft_printf.c`
-- **get_next_line/gnl**: Creates `get_next_line.c`
-- **so_long**: Creates `game.c`, `map_parser.c`
-- **philosophers/philo**: Creates `philosopher.c`, `monitor.c`
-- **ft_irc/irc**: Creates `server.c`, `commands.c`
-- **webserv**: Creates `server.cpp`, `request.cpp` (C++)
-- **cpp/module**: Creates `main.cpp`, `class.cpp` (C++)
+```bash
+git clone https://github.com/terminal-42s/42gen
+cd 42gen
+make
+./42gen --help
+```
 
-**Git integration:**
-- Automatically initializes git repository
-- Adds all files and creates initial commit
+Generate your first project:
 
-Generated Makefile uses:
-- `-Wall -Wextra -Werror`
-- `-Iinclude`
+```bash
+./42gen minishell
+```
 
-## 📁 Project source structure
+## What It Generates
 
-- `src/main.c` (command line entry)
-- `src/generator.c` (scaffolding functions)
-- `src/utils.c` (helpers)
-- `include/42gen.h` (declarations)
-- `Makefile` (build targets)
-- `README.md`
+For a project named myproject, 42gen creates:
 
-## 🛠 Build
+```text
+myproject/
+├── src/
+│   ├── main.c
+│   └── utils.c
+├── include/
+│   └── myproject.h
+├── Makefile
+├── README.md
+├── author
+└── .gitignore
+```
+
+### Git Integration
+
+- Automatically initializes a git repository
+- Adds generated files and creates an initial commit
+
+### Default Makefile Flags
+
+- -Wall -Wextra -Werror
+- -Iinclude
+
+## Templates
+
+| Template name | Extra generated files |
+| --- | --- |
+| minishell | parser.c, executor.c, builtins.c |
+| push_swap | sort.c, stack_ops.c |
+| cub3d | render.c, map.c |
+| ft_printf | ft_printf.c |
+| get_next_line, gnl | get_next_line.c |
+| so_long | game.c, map_parser.c |
+| philosophers, philo | philosopher.c, monitor.c |
+| ft_irc, irc | server.c, commands.c |
+| webserv | server.cpp, request.cpp (C++) |
+| cpp_module..., cpp... | main.cpp, class.cpp (C++) |
+
+## Build and Usage
+
+Build the generator:
 
 ```bash
 make
 ```
 
-## ▶️ Usage
+Run it:
 
 ```bash
 ./42gen <project_name>
 ```
 
-Example:
+Examples:
 
 ```bash
-./42gen minishell     # Full minishell template
-./42gen push_swap     # Push swap with sorting algorithms
-./42gen cub3d         # Cub3D with rendering engine
-./42gen ft_printf     # Printf implementation
-./42gen gnl           # Get next line project
-./42gen so_long       # 2D game project
-./42gen philosophers  # Dining philosophers problem
-./42gen ft_irc        # IRC server project
-./42gen webserv       # Web server (C++)
-./42gen cpp_module01  # C++ module template
-./42gen myproject     # Basic project (default)
+./42gen minishell
+./42gen push_swap
+./42gen cub3d
+./42gen ft_printf
+./42gen gnl
+./42gen so_long
+./42gen philosophers
+./42gen ft_irc
+./42gen webserv
+./42gen cpp_module01
+./42gen myproject
 ```
 
-## 📌 Validations included
+## Safety Checks
 
-- Accept only `[A-Za-z0-9_-]` project names
-- Prevent directory overwrite
-- Use safe functions (`snprintf`, `strncpy`)
-- Cleanup on failure (`unlink`, `rmdir`)
-- `--help` output built-in
+- Accepts only names matching [A-Za-z0-9_-]
+- Prevents overwriting an existing directory
+- Uses safer functions like snprintf and strncpy
+- Cleans up partially created files on failure
+- Includes built-in --help output
 
-## 📦 Makefile targets
+## Repository Structure
 
-- `make` / `make default`: build the generator
-- `make 42gen`: compile `42gen` binary
-- `make clean`: remove objects
-- `make fclean`: remove objects + binary
-- `make re`: rebuild
-- `make linux` / `make mac` / `make windows`: OS-specific stubs
+```text
+.
+├── include/
+│   └── 42gen.h
+├── src/
+│   ├── generator.c
+│   ├── main.c
+│   └── utils.c
+├── Makefile
+└── README.md
+```
 
-## 🔮 Future features
+## Makefile Targets
 
-- `--bonus` and `--git`
-- norminette template
-- GUI mode (SDL2/webview)
-- Cross-platform installer (Linux/macOS/Windows)
+- make or make default: Build the generator
+- make 42gen: Compile only the 42gen binary
+- make clean: Remove object files
+- make fclean: Remove object files and binary
+- make re: Rebuild from scratch
+- make linux, make mac, make windows: OS-specific stubs
 
----
+## Roadmap
 
-## 🤝 Contribution
+- Add --bonus and --git options
+- Add norminette template support
+- Add GUI mode (SDL2 or webview)
+- Add cross-platform installer (Linux, macOS, Windows)
 
-Fork + PRs welcome.
+## Contributing
 
----
+Contributions are welcome. Fork the repo, make improvements, and open a pull request.
 
-## 🤝 Contributing
+## License
 
-Contributions are welcome!
-Feel free to fork, improve, and submit a pull request.
-
----
-
-## 📄 License
-
-This project is open-source and available under the MIT License.
-
----
+MIT License.
